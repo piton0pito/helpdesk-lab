@@ -2,7 +2,9 @@ name: QA
 
 on:
   push:
+    branches: [ "main" ]
   pull_request:
+    branches: [ "main" ]
 
 permissions:
   contents: read
@@ -34,4 +36,5 @@ jobs:
         with:
           start: npm run start:test
           wait-on: 'http://127.0.0.1:3000/api/health'
+          wait-on-timeout: 120
           command: npm run e2e
